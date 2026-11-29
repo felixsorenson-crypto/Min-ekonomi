@@ -16,8 +16,8 @@
 }
 * {box-sizing:border-box}
 body {
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:Arial,sans-serif; padding:20px;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;padding:20px;
 }
 .container {max-width:1100px;margin:auto}
 header {margin-bottom:24px}
@@ -26,8 +26,8 @@ h1 {font-size:27px;margin:0 0 8px}
 h2 {font-size:17px;margin:0 0 16px}
 h3 {font-size:14px;margin:0}
 .panel {
-  background:var(--panel); border:1px solid var(--border);
-  border-radius:13px; padding:18px; margin-bottom:16px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:18px;margin-bottom:16px;
 }
 .hero {
   background:linear-gradient(130deg,#1d3440,#19222e);
@@ -120,9 +120,16 @@ button:hover {filter:brightness(1.15)}
 .portfolio-head {
   color:var(--muted);font-size:11px;padding:0 2px 7px;
 }
-.portfolio-row {margin-bottom:8px}
+.portfolio-entry {margin-bottom:12px}
 .portfolio-row input {padding:10px 7px;font-size:13px}
 .portfolio-row .amount {text-align:right}
+.portfolio-meta {
+  display:flex;align-items:center;gap:8px;
+  padding:5px 2px 0;font-size:11px;color:var(--muted);
+}
+.portfolio-meta input {
+  width:145px;padding:6px 8px;font-size:12px;
+}
 .portfolio-summary {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;margin-top:15px;
@@ -132,17 +139,42 @@ button:hover {filter:brightness(1.15)}
 }
 .portfolio-stat span {font-size:11px;color:var(--muted)}
 .portfolio-stat strong {display:block;font-size:16px;margin-top:6px}
+
 .performance-list {display:flex;flex-direction:column;gap:8px}
-.performance-row {
-  background:var(--panel2);border-radius:8px;padding:12px;
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;
+.performance-card {
+  background:var(--panel2);border-radius:8px;overflow:hidden;
 }
-.performance-row strong {display:block;margin-top:5px}
+.performance-card summary {
+  list-style:none;cursor:pointer;padding:13px;
+  display:grid;grid-template-columns:1fr auto auto;
+  gap:12px;align-items:center;
+}
+.performance-card summary::-webkit-details-marker {display:none}
+.performance-card summary:hover {background:#293849}
+.performance-card summary::after {
+  content:"⌄";color:var(--muted);font-size:17px;
+  transition:transform .2s;
+}
+.performance-card[open] summary::after {transform:rotate(180deg)}
+.performance-name {font-weight:bold;font-size:13px}
+.performance-value {font-size:13px;font-weight:bold}
+.performance-gain {font-size:13px;font-weight:bold;text-align:right}
+.performance-details {
+  border-top:1px solid var(--border);
+  padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.performance-detail span {
+  display:block;color:var(--muted);font-size:11px;
+}
+.performance-detail strong {
+  display:block;margin-top:5px;font-size:14px;
+}
 .period-buttons {
   display:flex;gap:7px;flex-wrap:wrap;margin:14px 0;
 }
 .period-buttons button {background:#293849;color:white;flex:1}
 .period-buttons button.active {background:#277f65}
+
 @media(max-width:650px) {
   body {padding:12px}
   .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -163,14 +195,15 @@ button:hover {filter:brightness(1.15)}
   .portfolio-row input:first-child {grid-column:1 / 3}
   .portfolio-row input {font-size:12px;padding:9px 6px}
   .portfolio-row .remove {grid-column:3;grid-row:1}
-  .portfolio-row::after {
-    content:"Aktuellt värde";
-    grid-column:1;grid-row:2;font-size:10px;color:var(--muted);
-  }
+  .portfolio-row .current {grid-column:1;grid-row:2}
   .portfolio-row .invested {grid-column:2;grid-row:2}
-  .portfolio-row .monthly {grid-column:1;grid-row:3}
-  .portfolio-row .current {grid-column:2;grid-row:3}
-  .portfolio-row .remove {align-self:start}
+  .portfolio-row .monthly {grid-column:1 / 3;grid-row:3}
+  .portfolio-meta {padding:6px 3px 0}
+  .portfolio-meta input {width:130px}
+  .performance-card summary {
+    grid-template-columns:1fr auto auto;gap:7px;padding:11px;
+  }
+  .performance-name,.performance-value,.performance-gain {font-size:12px}
 }
 </style>
 </head>
@@ -274,8 +307,8 @@ button:hover {filter:brightness(1.15)}
   <div style="height:20px"></div>
   <h3>Avkastning per portfölj</h3>
   <div class="small" style="margin:7px 0 12px">
+    Tryck på en portfölj för att visa eller dölja detaljerna.
     Avkastningen är aktuell värdeutveckling jämfört med totalt insatt kapital.
-    Historisk årsavkastning kräver sparade avstämningar.
   </div>
   <div id="portfolioPerformance" class="performance-list"></div>
 
@@ -315,32 +348,32 @@ button:hover {filter:brightness(1.15)}
 <script>
 const assetCategories = [
   {
-    id:"housing", name:"Bostad & fastigheter",
+    id:"housing",name:"Bostad & fastigheter",
     description:"Marknadsvärdet på din bostad eller andra fastigheter. Använd vad bostaden uppskattas vara värd idag, inte vad du en gång köpte den för.",
     items:[["Bostad",0]]
   },
   {
-    id:"stocks", name:"Aktier & fonder",
+    id:"stocks",name:"Aktier & fonder",
     description:"Lägg in dina olika portföljer, exempelvis Avanza, Nordnet och Lysa. Du behöver inte lägga in enskilda aktier eller fonder. Ange aktuellt värde, totalt insatt kapital och månadssparande för varje portfölj.",
     items:[["Avanza",0],["Nordnet",0],["Lysa",0]]
   },
   {
-    id:"pension", name:"Pension",
+    id:"pension",name:"Pension",
     description:"Dina samlade pensionsrätter och pensionskapital. Dela gärna upp mellan allmän pension, tjänstepension och privat pensionssparande.",
     items:[["Allmän pension",0],["Tjänstepension",0],["Privat pension",0]]
   },
   {
-    id:"cash", name:"Kontanter & bank",
+    id:"cash",name:"Kontanter & bank",
     description:"Pengar som du har tillgängliga på bankkonton, sparkonton och i kontanter. Ta med även pengar på exempelvis ISK:s likvida saldo om de inte redan ingår i aktievärdet.",
     items:[["Bankkonto",0],["Sparkonto",0],["Kontanter",0]]
   },
   {
-    id:"companies", name:"Företag & ägande",
+    id:"companies",name:"Företag & ägande",
     description:"Uppskattat värde på dina ägarandelar i företag. Ange värdet på din egen andel efter eventuella bolagsskulder.",
     items:[["Företagsvärde",0],["Övriga ägarandelar",0]]
   },
   {
-    id:"other", name:"Övriga tillgångar",
+    id:"other",name:"Övriga tillgångar",
     description:"Andra tillgångar som har ett ekonomiskt värde, exempelvis fordon, båtar, maskiner eller värdeföremål.",
     items:[["Fordon",0],["Övrigt",0]]
   }
@@ -348,17 +381,17 @@ const assetCategories = [
 
 const debtCategories = [
   {
-    id:"housingDebt", name:"Bostadslån",
+    id:"housingDebt",name:"Bostadslån",
     description:"Återstående skuld på bolån och andra lån kopplade till fastigheter.",
     items:[["Bolån",0]]
   },
   {
-    id:"privateDebt", name:"Privata skulder",
+    id:"privateDebt",name:"Privata skulder",
     description:"Alla personliga skulder utanför bostadslån, exempelvis privatlån, billån och kreditkortsskulder.",
     items:[["Privatlån",0],["Billån",0],["Kreditkort",0],["Övriga skulder",0]]
   },
   {
-    id:"companyDebt", name:"Företagsskulder",
+    id:"companyDebt",name:"Företagsskulder",
     description:"Skulder som ska belasta ditt personliga ägande eller värdet på dina företagsandelar.",
     items:[["Ägarlån / utlåning till företag",0],["Övriga företagsskulder",0]]
   }
@@ -366,6 +399,28 @@ const debtCategories = [
 
 const chartColors = [
   "#4e9eff","#35c98a","#e7bc68","#b18cff","#ed829d","#51c9d4"
+];
+
+// Separat och större färgpalett för portföljdiagrammet.
+const portfolioColors = [
+  "#4e9eff",
+  "#35c98a",
+  "#e7bc68",
+  "#b18cff",
+  "#ed829d",
+  "#51c9d4",
+  "#ff965e",
+  "#a3d65c",
+  "#e879f9",
+  "#facc15",
+  "#60a5fa",
+  "#fb7185",
+  "#2dd4bf",
+  "#c084fc",
+  "#f97316",
+  "#a1a1aa",
+  "#84cc16",
+  "#38bdf8"
 ];
 
 let assets = {};
@@ -392,6 +447,84 @@ function todayString() {
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 
+function monthKey(date) {
+  return String(date).slice(0,7);
+}
+
+function monthEnd(month) {
+  const parts = month.split("-").map(Number);
+  return new Date(parts[0],parts[1],0);
+}
+
+function addMonths(month,count) {
+  const parts = month.split("-").map(Number);
+  const d = new Date(parts[0],parts[1]-1+count,1);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+}
+
+function monthDifference(start,end) {
+  const a = start.split("-").map(Number);
+  const b = end.split("-").map(Number);
+  return (b[0]-a[0])*12+(b[1]-a[1]);
+}
+
+function dateIsPastMonthEnd(month) {
+  const end = monthEnd(month);
+  const today = new Date();
+  return today >= end;
+}
+
+function normalizePortfolio(p) {
+  if(p.invested === undefined) p.invested = 0;
+  if(p.monthly === undefined) p.monthly = 0;
+  if(!p.startDate) p.startDate = todayString();
+  if(!p.contributions || typeof p.contributions !== "object") {
+    p.contributions = {};
+  }
+  if(!Array.isArray(p.monthlySchedule)) {
+    p.monthlySchedule = [{
+      from:monthKey(p.startDate),
+      amount:number(p.monthly)
+    }];
+  }
+  p.monthlySchedule.sort((a,b)=>a.from.localeCompare(b.from));
+}
+
+function scheduledMonthlyAmount(p,month) {
+  let amount = number(p.monthly);
+  const schedule = [...(p.monthlySchedule || [])]
+    .sort((a,b)=>a.from.localeCompare(b.from));
+
+  schedule.forEach(entry=>{
+    if(entry.from <= month) amount = number(entry.amount);
+  });
+  return amount;
+}
+
+// Registrerar månadssparande när sidan öppnas efter ett månadsskifte.
+// Varje månad registreras endast en gång.
+function processMonthlySavings() {
+  const currentMonth = monthKey(todayString());
+
+  (assets.stocks || []).forEach(p=>{
+    normalizePortfolio(p);
+
+    const startMonth = monthKey(p.startDate);
+    const monthsToCheck = monthDifference(startMonth,currentMonth);
+
+    for(let i=0;i<=monthsToCheck;i++) {
+      const month = addMonths(startMonth,i);
+
+      if(!dateIsPastMonthEnd(month)) continue;
+      if(Object.prototype.hasOwnProperty.call(p.contributions,month)) continue;
+
+      const contribution = scheduledMonthlyAmount(p,month);
+      p.contributions[month] = contribution;
+      p.invested = number(p.invested)+contribution;
+    }
+  });
+}
+
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem("wealthCalculator"));
@@ -413,11 +546,10 @@ function load() {
     }
   });
 
-  // Lägg till nya fält på äldre sparade portföljrader.
-  (assets.stocks || []).forEach(x=>{
-    if(x.invested === undefined) x.invested = 0;
-    if(x.monthly === undefined) x.monthly = 0;
-  });
+  (assets.stocks || []).forEach(normalizePortfolio);
+
+  // Lägg till nya automatiska insättningar innan sidan visas.
+  processMonthlySavings();
 
   renderSections();
   update();
@@ -445,7 +577,6 @@ function renderSections() {
 function makeSection(cat,type) {
   const data = type === "assets" ? assets : debts;
   const total = data[cat.id].reduce((s,x)=>s+number(x.value),0);
-
   const isStocks = cat.id === "stocks";
 
   let rows = "";
@@ -520,31 +651,40 @@ function makeRow(catId,i,item) {
 }
 
 function makePortfolioRow(i,item) {
+  normalizePortfolio(item);
+
   return `
-  <div class="portfolio-row">
-    <input aria-label="Portföljnamn" placeholder="Portföljnamn"
-      value="${escapeHtml(item.name)}"
-      onchange="changePortfolioName(${i},this.value)">
-    <input class="amount current" aria-label="Aktuellt värde"
-      placeholder="Värde idag" type="text" inputmode="numeric"
-      value="${groupedNumber(item.value)}"
-      onfocus="focusAmount(this)"
-      oninput="changePortfolioValue(${i},this.value)"
-      onblur="blurPortfolioAmount(this,${i},'value')">
-    <input class="amount invested" aria-label="Totalt insatt kapital"
-      placeholder="Totalt insatt" type="text" inputmode="numeric"
-      value="${groupedNumber(item.invested)}"
-      onfocus="focusAmount(this)"
-      oninput="changePortfolioValueField(${i},'invested',this.value)"
-      onblur="blurPortfolioAmount(this,${i},'invested')">
-    <input class="amount monthly" aria-label="Månadssparande"
-      placeholder="Månadssparande" type="text" inputmode="numeric"
-      value="${groupedNumber(item.monthly)}"
-      onfocus="focusAmount(this)"
-      oninput="changePortfolioValueField(${i},'monthly',this.value)"
-      onblur="blurPortfolioAmount(this,${i},'monthly')">
-    <button class="remove" aria-label="Ta bort portfölj"
-      onclick="removeItem('stocks',${i})">×</button>
+  <div class="portfolio-entry">
+    <div class="portfolio-row">
+      <input aria-label="Portföljnamn" placeholder="Portföljnamn"
+        value="${escapeHtml(item.name)}"
+        onchange="changePortfolioName(${i},this.value)">
+      <input class="amount current" aria-label="Aktuellt värde"
+        placeholder="Värde idag" type="text" inputmode="numeric"
+        value="${groupedNumber(item.value)}"
+        onfocus="focusAmount(this)"
+        oninput="changePortfolioValue(${i},this.value)"
+        onblur="blurPortfolioAmount(this,${i},'value')">
+      <input class="amount invested" aria-label="Totalt insatt kapital"
+        placeholder="Totalt insatt" type="text" inputmode="numeric"
+        value="${groupedNumber(item.invested)}"
+        onfocus="focusAmount(this)"
+        oninput="changePortfolioValueField(${i},'invested',this.value)"
+        onblur="blurPortfolioAmount(this,${i},'invested')">
+      <input class="amount monthly" aria-label="Månadssparande"
+        placeholder="Månadssparande" type="text" inputmode="numeric"
+        value="${groupedNumber(item.monthly)}"
+        onfocus="focusAmount(this)"
+        oninput="changePortfolioValueField(${i},'monthly',this.value)"
+        onblur="blurPortfolioAmount(this,${i},'monthly')">
+      <button class="remove" aria-label="Ta bort portfölj"
+        onclick="removeItem('stocks',${i})">×</button>
+    </div>
+    <div class="portfolio-meta">
+      <label for="start-${i}">Start månadssparande:</label>
+      <input id="start-${i}" type="date" value="${item.startDate}"
+        onchange="changePortfolioStartDate(${i},this.value)">
+    </div>
   </div>`;
 }
 
@@ -599,9 +739,57 @@ function changePortfolioValueField(i,field,value) {
   update();
 }
 
+function updateMonthlySchedule(p) {
+  normalizePortfolio(p);
+
+  const today = todayString();
+  const currentMonth = monthKey(today);
+  const alreadyRecorded = Object.prototype.hasOwnProperty.call(
+    p.contributions,currentMonth
+  );
+
+  // Om månadens insättning redan gjorts börjar det nya beloppet gälla nästa månad.
+  // Annars gäller ändringen från innevarande månad.
+  const effectiveMonth = alreadyRecorded
+    ? addMonths(currentMonth,1)
+    : currentMonth;
+
+  const existing = p.monthlySchedule.findIndex(x=>x.from===effectiveMonth);
+
+  if(existing >= 0) {
+    p.monthlySchedule[existing].amount = number(p.monthly);
+  } else {
+    p.monthlySchedule.push({
+      from:effectiveMonth,
+      amount:number(p.monthly)
+    });
+  }
+
+  p.monthlySchedule.sort((a,b)=>a.from.localeCompare(b.from));
+}
+
+function changePortfolioStartDate(i,value) {
+  if(!value) return;
+  const p = assets.stocks[i];
+  p.startDate = value;
+
+  // Startdatumet ska inte kunna skapa insättningar före den nya startmånaden.
+  save();
+  renderSections();
+  update();
+}
+
 function blurPortfolioAmount(input,i,field) {
   const val = number(input.value.replace(/[^\d]/g,""));
-  assets.stocks[i][field] = val;
+  const p = assets.stocks[i];
+
+  p[field] = val;
+
+  if(field === "monthly") {
+    updateMonthlySchedule(p);
+    processMonthlySavings();
+  }
+
   input.value = groupedNumber(val);
   save();
   update();
@@ -609,11 +797,24 @@ function blurPortfolioAmount(input,i,field) {
 
 function addItem(type,cat) {
   const data = type === "assets" ? assets : debts;
+
   if(cat === "stocks") {
-    data[cat].push({name:"Ny portfölj",value:0,invested:0,monthly:0});
+    data[cat].push({
+      name:"Ny portfölj",
+      value:0,
+      invested:0,
+      monthly:0,
+      startDate:todayString(),
+      contributions:{},
+      monthlySchedule:[{
+        from:monthKey(todayString()),
+        amount:0
+      }]
+    });
   } else {
     data[cat].push({name:"Ny post",value:0});
   }
+
   save();
   renderSections();
   update();
@@ -682,6 +883,7 @@ function update() {
 function renderDistribution() {
   const labels = assetCategories.map(x=>x.name);
   const values = assetCategories.map(x=>sumGroup(assets,x.id));
+
   if(distributionChart) distributionChart.destroy();
 
   distributionChart = new Chart(document.getElementById("distributionChart"),{
@@ -824,29 +1026,39 @@ function renderPortfolioPerformance() {
     const gain = number(p.value)-number(p.invested);
     const pct = number(p.invested)>0 ? gain/number(p.invested)*100 : null;
     const ytd = calculateYtd(p.name);
+
     return `
-      <div class="performance-row">
-        <div>
-          <span class="small">${escapeHtml(p.name)}</span>
-          <strong>${money(p.value)}</strong>
+      <details class="performance-card">
+        <summary>
+          <span class="performance-name">${escapeHtml(p.name)}</span>
+          <span class="performance-value">${money(p.value)}</span>
+          <span class="performance-gain ${gain>=0?'green':'red'}">
+            ${money(gain)}
+          </span>
+        </summary>
+        <div class="performance-details">
+          <div class="performance-detail">
+            <span>Avkastning totalt</span>
+            <strong class="${gain>=0?'green':'red'}">
+              ${money(gain)} ${pct===null?'':'('+pct.toFixed(1)+'%)'}
+            </strong>
+          </div>
+          <div class="performance-detail">
+            <span>Totalt insatt kapital</span>
+            <strong>${money(p.invested)}</strong>
+          </div>
+          <div class="performance-detail">
+            <span>Månadssparande</span>
+            <strong>${money(p.monthly)}</strong>
+          </div>
+          <div class="performance-detail">
+            <span>Avkastning i år</span>
+            <strong class="${ytd===null?'':ytd>=0?'green':'red'}">
+              ${ytd===null?'Saknar historik':money(ytd)}
+            </strong>
+          </div>
         </div>
-        <div>
-          <span class="small">Avkastning totalt</span>
-          <strong class="${gain>=0?'green':'red'}">
-            ${money(gain)} ${pct===null?'':'('+pct.toFixed(1)+'%)'}
-          </strong>
-        </div>
-        <div>
-          <span class="small">Månadssparande</span>
-          <strong>${money(p.monthly)}</strong>
-        </div>
-        <div>
-          <span class="small">Avkastning i år</span>
-          <strong class="${ytd===null?'':ytd>=0?'green':'red'}">
-            ${ytd===null?'Saknar historik':money(ytd)}
-          </strong>
-        </div>
-      </div>`;
+      </details>`;
   }).join("");
 }
 
@@ -878,7 +1090,6 @@ function renderPortfolioChart() {
     .filter(x=>Array.isArray(x.portfolios))
     .sort((a,b)=>a.date.localeCompare(b.date));
 
-  const currentDate = todayString();
   let filtered = sorted;
 
   if(portfolioPeriod === "year") {
@@ -891,7 +1102,6 @@ function renderPortfolioChart() {
     filtered = sorted.filter(x=>x.date>=start);
   }
 
-  const labels = filtered.map(x=>x.date);
   const names = [...new Set((assets.stocks || []).map(x=>x.name))];
 
   const datasets = names.map((name,i)=>({
@@ -900,7 +1110,11 @@ function renderPortfolioChart() {
       const p=s.portfolios.find(x=>x.name===name);
       return p ? p.value : null;
     }),
-    borderColor:chartColors[i%chartColors.length],
+    borderColor:portfolioColors[i%portfolioColors.length],
+    backgroundColor:portfolioColors[i%portfolioColors.length],
+    pointBackgroundColor:portfolioColors[i%portfolioColors.length],
+    pointRadius:3,
+    borderWidth:2,
     tension:0.25,
     spanGaps:true
   }));
@@ -908,7 +1122,11 @@ function renderPortfolioChart() {
   datasets.push({
     label:"Totalt insatt kapital",
     data:filtered.map(s=>s.portfolios.reduce((sum,p)=>sum+number(p.invested),0)),
-    borderColor:"#e7bc68",
+    borderColor:"#ffffff",
+    backgroundColor:"#ffffff",
+    pointBackgroundColor:"#ffffff",
+    pointRadius:2,
+    borderWidth:2,
     borderDash:[6,5],
     tension:0.2
   });
@@ -917,7 +1135,7 @@ function renderPortfolioChart() {
 
   portfolioChart = new Chart(document.getElementById("portfolioChart"),{
     type:"line",
-    data:{labels,datasets},
+    data:{labels:filtered.map(x=>x.date),datasets},
     options:chartOptions()
   });
 }
@@ -958,10 +1176,7 @@ function importData(event) {
       debts=data.debts;
       history=data.history;
 
-      (assets.stocks || []).forEach(x=>{
-        if(x.invested===undefined) x.invested=0;
-        if(x.monthly===undefined) x.monthly=0;
-      });
+      (assets.stocks || []).forEach(normalizePortfolio);
 
       save();
       location.reload();
