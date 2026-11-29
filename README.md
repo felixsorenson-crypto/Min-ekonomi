@@ -1,1 +1,1 @@
-# Min-ekonomi
+https://felixsorenson-crypto.github.io/Min-ekonomi/
