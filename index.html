@@ -9,24 +9,15 @@
 
 <style>
 :root {
-  --bg:#10151d;
-  --panel:#19222e;
-  --panel2:#202c3a;
-  --border:#2c3949;
-  --text:#edf2f7;
-  --muted:#91a0b2;
-  --green:#35c98a;
-  --red:#f07878;
-  --blue:#69aaff;
+  --bg:#10151d; --panel:#19222e; --panel2:#202c3a;
+  --border:#2c3949; --text:#edf2f7; --muted:#91a0b2;
+  --green:#35c98a; --red:#f07878; --blue:#69aaff;
   --gold:#e7bc68;
 }
 * {box-sizing:border-box}
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  padding:20px;
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Arial,sans-serif; padding:20px;
 }
 .container {max-width:1100px;margin:auto}
 header {margin-bottom:24px}
@@ -34,13 +25,9 @@ h1 {font-size:27px;margin:0 0 8px}
 .subtitle {color:var(--muted);font-size:14px}
 h2 {font-size:17px;margin:0 0 16px}
 h3 {font-size:14px;margin:0}
-
 .panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:18px;
-  margin-bottom:16px;
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:13px; padding:18px; margin-bottom:16px;
 }
 .hero {
   background:linear-gradient(130deg,#1d3440,#19222e);
@@ -48,34 +35,20 @@ h3 {font-size:14px;margin:0}
 }
 .hero-label {color:#b4c5d3;font-size:13px}
 .hero-value {
-  font-size:clamp(30px,6vw,43px);
-  font-weight:bold;
-  margin:10px 0;
-  letter-spacing:-1px;
+  font-size:clamp(30px,6vw,43px);font-weight:bold;
+  margin:10px 0;letter-spacing:-1px;
 }
 .hero-bottom {
-  display:flex;
-  flex-wrap:wrap;
-  gap:25px;
-  color:#b4c5d3;
-  font-size:13px;
+  display:flex;flex-wrap:wrap;gap:25px;
+  color:#b4c5d3;font-size:13px;
 }
 .hero-bottom strong {
-  display:block;
-  color:white;
-  font-size:17px;
-  margin-top:5px;
+  display:block;color:white;font-size:17px;margin-top:5px;
 }
 .grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
 }
-.stat {
-  background:var(--panel2);
-  padding:15px;
-  border-radius:10px;
-}
+.stat {background:var(--panel2);padding:15px;border-radius:10px}
 .stat-label {color:var(--muted);font-size:12px}
 .stat-value {font-size:21px;font-weight:bold;margin-top:8px}
 .green {color:var(--green)}
@@ -83,147 +56,121 @@ h3 {font-size:14px;margin:0}
 .blue {color:var(--blue)}
 .gold {color:var(--gold)}
 
-/* Kategorier */
-.category-panel {
-  padding:0;
-  overflow:hidden;
-}
+.category-panel {padding:0;overflow:hidden}
 .category-header {
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  text-align:left;
-  padding:17px 18px;
-  background:transparent;
-  color:var(--text);
-  cursor:pointer;
-  border-radius:0;
+  width:100%;display:flex;justify-content:space-between;
+  align-items:center;text-align:left;padding:17px 18px;
+  background:transparent;color:var(--text);cursor:pointer;
 }
 .category-header:hover {background:#202c3a}
-.category-left {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.category-name {
-  font-size:16px;
-  font-weight:bold;
-}
-.category-total {
-  font-size:15px;
-  font-weight:bold;
-}
-.arrow {
-  color:var(--muted);
-  font-size:17px;
-  transition:transform .2s;
-}
-.category-panel.open .arrow {
-  transform:rotate(180deg);
-}
-.category-content {
-  display:none;
-  padding:0 18px 18px;
-}
-.category-panel.open .category-content {
-  display:block;
-}
+.category-left {display:flex;align-items:center;gap:12px}
+.category-name {font-size:16px;font-weight:bold}
+.category-total {font-size:15px;font-weight:bold}
+.arrow {color:var(--muted);font-size:17px;transition:transform .2s}
+.category-panel.open .arrow {transform:rotate(180deg)}
+.category-content {display:none;padding:0 18px 18px}
+.category-panel.open .category-content {display:block}
 .category-description {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.55;
-  padding:12px;
-  background:#111a25;
-  border-radius:8px;
-  margin-bottom:15px;
+  color:var(--muted);font-size:13px;line-height:1.55;
+  padding:12px;background:#111a25;border-radius:8px;margin-bottom:15px;
 }
-.asset-list {
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
+.asset-list {display:flex;flex-direction:column;gap:8px}
 .asset-row {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 155px 35px;
-  gap:8px;
-  align-items:center;
+  display:grid;grid-template-columns:minmax(0,1fr) 155px 35px;
+  gap:8px;align-items:center;
 }
 input {
-  width:100%;
-  min-width:0;
-  padding:11px;
-  border:1px solid var(--border);
-  border-radius:7px;
-  background:#111a25;
-  color:var(--text);
-  font-size:14px;
+  width:100%;min-width:0;padding:11px;border:1px solid var(--border);
+  border-radius:7px;background:#111a25;color:var(--text);font-size:14px;
 }
-input:focus {
-  outline:1px solid var(--blue);
-}
+input:focus {outline:1px solid var(--blue)}
 .amount {text-align:right}
 button {
-  border:0;
-  border-radius:7px;
-  padding:10px 13px;
-  cursor:pointer;
-  font-weight:bold;
-  font-size:13px;
+  border:0;border-radius:7px;padding:10px 13px;
+  cursor:pointer;font-weight:bold;font-size:13px;
 }
-.add {
-  background:#263e50;
-  color:#8fc4ff;
-  margin-top:12px;
-}
-.remove {
-  background:#40272c;
-  color:#f07878;
-  padding:9px;
-}
+.add {background:#263e50;color:#8fc4ff;margin-top:12px}
+.remove {background:#40272c;color:#f07878;padding:9px}
 .primary {background:#277f65;color:white}
 .secondary {background:#293849;color:white}
 button:hover {filter:brightness(1.15)}
 
-.chart-wrap {
-  height:290px;
-  position:relative;
-}
-.history-list {
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
+.chart-wrap {height:290px;position:relative}
+.history-list {display:flex;flex-direction:column;gap:8px}
 .history-row {
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:10px;
-  align-items:center;
-  background:var(--panel2);
-  border-radius:8px;
-  padding:12px;
-  font-size:13px;
+  display:grid;grid-template-columns:1fr 1fr auto;
+  gap:10px;align-items:center;background:var(--panel2);
+  border-radius:8px;padding:12px;font-size:13px;
 }
 .history-row button {padding:7px}
 .actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:15px;
+  display:flex;flex-wrap:nowrap;gap:9px;margin-top:15px;
 }
-.small {font-size:12px;color:var(--muted)}
+.actions button {flex:1;white-space:nowrap;padding:10px 8px}
+.small {font-size:12px;color:var(--muted);line-height:1.5}
+.portfolio-note {
+  padding:12px;background:#111a25;border-radius:8px;
+  margin-bottom:14px;color:var(--muted);font-size:12px;line-height:1.5;
+}
+.portfolio-head,.portfolio-row {
+  display:grid;
+  grid-template-columns:minmax(100px,1.3fr) repeat(3,minmax(90px,1fr)) 32px;
+  gap:7px;align-items:center;
+}
+.portfolio-head {
+  color:var(--muted);font-size:11px;padding:0 2px 7px;
+}
+.portfolio-row {margin-bottom:8px}
+.portfolio-row input {padding:10px 7px;font-size:13px}
+.portfolio-row .amount {text-align:right}
+.portfolio-summary {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-top:15px;
+}
+.portfolio-stat {
+  background:var(--panel2);padding:12px;border-radius:9px;
+}
+.portfolio-stat span {font-size:11px;color:var(--muted)}
+.portfolio-stat strong {display:block;font-size:16px;margin-top:6px}
+.performance-list {display:flex;flex-direction:column;gap:8px}
+.performance-row {
+  background:var(--panel2);border-radius:8px;padding:12px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;
+}
+.performance-row strong {display:block;margin-top:5px}
+.period-buttons {
+  display:flex;gap:7px;flex-wrap:wrap;margin:14px 0;
+}
+.period-buttons button {background:#293849;color:white;flex:1}
+.period-buttons button.active {background:#277f65}
 @media(max-width:650px) {
   body {padding:12px}
   .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .asset-row {
-    grid-template-columns:minmax(0,1fr) 115px 32px;
-  }
+  .asset-row {grid-template-columns:minmax(0,1fr) 115px 32px}
   .panel {padding:14px}
   .category-panel {padding:0}
   .category-header {padding:15px}
   .category-content {padding:0 15px 15px}
   .hero-bottom {gap:16px}
   .chart-wrap {height:240px}
+  .actions {gap:5px}
+  .actions button {font-size:11px;padding:10px 4px}
+  .portfolio-head {display:none}
+  .portfolio-row {
+    grid-template-columns:1fr 1fr 32px;
+    gap:6px;padding:9px;background:var(--panel2);border-radius:8px;
+  }
+  .portfolio-row input:first-child {grid-column:1 / 3}
+  .portfolio-row input {font-size:12px;padding:9px 6px}
+  .portfolio-row .remove {grid-column:3;grid-row:1}
+  .portfolio-row::after {
+    content:"Aktuellt värde";
+    grid-column:1;grid-row:2;font-size:10px;color:var(--muted);
+  }
+  .portfolio-row .invested {grid-column:2;grid-row:2}
+  .portfolio-row .monthly {grid-column:1;grid-row:3}
+  .portfolio-row .current {grid-column:2;grid-row:3}
+  .portfolio-row .remove {align-self:start}
 }
 </style>
 </head>
@@ -287,16 +234,66 @@ button:hover {filter:brightness(1.15)}
 </section>
 
 <section class="panel">
+  <h2>Portföljutveckling</h2>
+  <div class="small">
+    Här följer du dina portföljer över tid. Avkastningen räknas som
+    värdeökning minus förändringen i totalt insatt kapital.
+  </div>
+
+  <div class="portfolio-summary">
+    <div class="portfolio-stat">
+      <span>Totalt portföljvärde</span>
+      <strong id="portfolioTotal">0 kr</strong>
+    </div>
+    <div class="portfolio-stat">
+      <span>Totalt månadssparande</span>
+      <strong id="monthlyTotal">0 kr</strong>
+    </div>
+    <div class="portfolio-stat">
+      <span>Totalt insatt kapital</span>
+      <strong id="investedTotal">0 kr</strong>
+    </div>
+    <div class="portfolio-stat">
+      <span>Total avkastning</span>
+      <strong id="returnTotal">0 kr</strong>
+    </div>
+  </div>
+
+  <div style="height:20px"></div>
+  <h3>Historiskt portföljvärde</h3>
+  <div class="period-buttons">
+    <button class="active" onclick="setPortfolioPeriod('all',this)">Allt</button>
+    <button onclick="setPortfolioPeriod('year',this)">I år</button>
+    <button onclick="setPortfolioPeriod('12m',this)">12 mån</button>
+    <button onclick="setPortfolioPeriod('3m',this)">3 mån</button>
+  </div>
+  <div class="chart-wrap">
+    <canvas id="portfolioChart"></canvas>
+  </div>
+
+  <div style="height:20px"></div>
+  <h3>Avkastning per portfölj</h3>
+  <div class="small" style="margin:7px 0 12px">
+    Avkastningen är aktuell värdeutveckling jämfört med totalt insatt kapital.
+    Historisk årsavkastning kräver sparade avstämningar.
+  </div>
+  <div id="portfolioPerformance" class="performance-list"></div>
+
+  <div class="actions">
+    <button class="primary" onclick="saveSnapshot()">Spara dagens värde</button>
+  </div>
+</section>
+
+<section class="panel">
   <h2>Historisk utveckling</h2>
   <div class="small">
-    Spara en avstämning för att följa din förmögenhet över tid.
+    Spara en avstämning för att följa din totala förmögenhet över tid.
   </div>
   <div style="height:15px"></div>
   <div class="chart-wrap">
     <canvas id="historyChart"></canvas>
   </div>
   <div class="actions">
-    <button class="primary" onclick="saveSnapshot()">Spara dagens värde</button>
     <button class="secondary" onclick="exportData()">Exportera data</button>
     <button class="secondary" onclick="document.getElementById('importFile').click()">Importera data</button>
     <input type="file" id="importFile" accept=".json" hidden onchange="importData(event)">
@@ -318,71 +315,57 @@ button:hover {filter:brightness(1.15)}
 <script>
 const assetCategories = [
   {
-    id:"housing",
-    name:"Bostad & fastigheter",
+    id:"housing", name:"Bostad & fastigheter",
     description:"Marknadsvärdet på din bostad eller andra fastigheter. Använd vad bostaden uppskattas vara värd idag, inte vad du en gång köpte den för.",
     items:[["Bostad",0]]
   },
   {
-    id:"stocks",
-    name:"Aktier & fonder",
-    description:"Det aktuella marknadsvärdet på dina aktier, fonder och andra börsnoterade investeringar. Använd dagens värde, inte inköpspriset.",
-    items:[["Aktier",0],["Fonder",0],["Övriga investeringar",0]]
+    id:"stocks", name:"Aktier & fonder",
+    description:"Lägg in dina olika portföljer, exempelvis Avanza, Nordnet och Lysa. Du behöver inte lägga in enskilda aktier eller fonder. Ange aktuellt värde, totalt insatt kapital och månadssparande för varje portfölj.",
+    items:[["Avanza",0],["Nordnet",0],["Lysa",0]]
   },
   {
-    id:"pension",
-    name:"Pension",
+    id:"pension", name:"Pension",
     description:"Dina samlade pensionsrätter och pensionskapital. Dela gärna upp mellan allmän pension, tjänstepension och privat pensionssparande.",
     items:[["Allmän pension",0],["Tjänstepension",0],["Privat pension",0]]
   },
   {
-    id:"cash",
-    name:"Kontanter & bank",
+    id:"cash", name:"Kontanter & bank",
     description:"Pengar som du har tillgängliga på bankkonton, sparkonton och i kontanter. Ta med även pengar på exempelvis ISK:s likvida saldo om de inte redan ingår i aktievärdet.",
     items:[["Bankkonto",0],["Sparkonto",0],["Kontanter",0]]
   },
   {
-    id:"companies",
-    name:"Företag & ägande",
-    description:"Uppskattat värde på dina ägarandelar i företag. Ange värdet på din egen andel efter eventuella bolagsskulder. Räkna inte företagets omsättning som en tillgång.",
+    id:"companies", name:"Företag & ägande",
+    description:"Uppskattat värde på dina ägarandelar i företag. Ange värdet på din egen andel efter eventuella bolagsskulder.",
     items:[["Företagsvärde",0],["Övriga ägarandelar",0]]
   },
   {
-    id:"other",
-    name:"Övriga tillgångar",
-    description:"Andra tillgångar som har ett ekonomiskt värde, exempelvis fordon, båtar, maskiner eller värdeföremål. Ange ett realistiskt försäljningsvärde.",
+    id:"other", name:"Övriga tillgångar",
+    description:"Andra tillgångar som har ett ekonomiskt värde, exempelvis fordon, båtar, maskiner eller värdeföremål.",
     items:[["Fordon",0],["Övrigt",0]]
   }
 ];
 
 const debtCategories = [
   {
-    id:"housingDebt",
-    name:"Bostadslån",
-    description:"Återstående skuld på bolån och andra lån kopplade till fastigheter. Dra inte av lånet från bostadsvärdet här – det räknas automatiskt av i nettoförmögenheten.",
+    id:"housingDebt", name:"Bostadslån",
+    description:"Återstående skuld på bolån och andra lån kopplade till fastigheter.",
     items:[["Bolån",0]]
   },
   {
-    id:"privateDebt",
-    name:"Privata skulder",
-    description:"Alla personliga skulder utanför bostadslån, exempelvis privatlån, billån, kreditkortsskulder och andra krediter.",
+    id:"privateDebt", name:"Privata skulder",
+    description:"Alla personliga skulder utanför bostadslån, exempelvis privatlån, billån och kreditkortsskulder.",
     items:[["Privatlån",0],["Billån",0],["Kreditkort",0],["Övriga skulder",0]]
   },
   {
-    id:"companyDebt",
-    name:"Företagsskulder",
-    description:"Skulder som ska belasta ditt personliga ägande eller värdet på dina företagsandelar. Undvik dubbelräkning om företagsvärdet redan anges efter skulder.",
+    id:"companyDebt", name:"Företagsskulder",
+    description:"Skulder som ska belasta ditt personliga ägande eller värdet på dina företagsandelar.",
     items:[["Ägarlån / utlåning till företag",0],["Övriga företagsskulder",0]]
   }
 ];
 
 const chartColors = [
-  "#4e9eff",
-  "#35c98a",
-  "#e7bc68",
-  "#b18cff",
-  "#ed829d",
-  "#51c9d4"
+  "#4e9eff","#35c98a","#e7bc68","#b18cff","#ed829d","#51c9d4"
 ];
 
 let assets = {};
@@ -390,22 +373,24 @@ let debts = {};
 let history = [];
 let distributionChart = null;
 let historyChart = null;
+let portfolioChart = null;
 let openCategory = null;
+let portfolioPeriod = "all";
 
-const money = n =>
-  new Intl.NumberFormat("sv-SE",{
-    style:"currency",
-    currency:"SEK",
-    maximumFractionDigits:0
-  }).format(n || 0);
+const money = n => new Intl.NumberFormat("sv-SE",{
+  style:"currency",currency:"SEK",maximumFractionDigits:0
+}).format(n || 0);
 
-const groupedNumber = n =>
-  new Intl.NumberFormat("sv-SE",{
-    maximumFractionDigits:0,
-    useGrouping:true
-  }).format(n || 0);
+const groupedNumber = n => new Intl.NumberFormat("sv-SE",{
+  maximumFractionDigits:0,useGrouping:true
+}).format(n || 0);
 
 const number = v => Math.max(0,Number(v) || 0);
+
+function todayString() {
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
 
 function load() {
   try {
@@ -423,9 +408,15 @@ function load() {
     const target = assetCategories.includes(cat) ? assets : debts;
     if(!Array.isArray(target[cat.id])) {
       target[cat.id] = cat.items.map(x=>({
-        name:x[0],value:x[1]
+        name:x[0],value:x[1],invested:0,monthly:0
       }));
     }
+  });
+
+  // Lägg till nya fält på äldre sparade portföljrader.
+  (assets.stocks || []).forEach(x=>{
+    if(x.invested === undefined) x.invested = 0;
+    if(x.monthly === undefined) x.monthly = 0;
   });
 
   renderSections();
@@ -455,10 +446,31 @@ function makeSection(cat,type) {
   const data = type === "assets" ? assets : debts;
   const total = data[cat.id].reduce((s,x)=>s+number(x.value),0);
 
+  const isStocks = cat.id === "stocks";
+
+  let rows = "";
+  if(isStocks) {
+    rows = `
+      <div class="portfolio-head">
+        <span>Portfölj</span>
+        <span>Värde idag</span>
+        <span>Totalt insatt</span>
+        <span>Månadssparande</span>
+        <span></span>
+      </div>
+      <div id="list-${cat.id}">
+        ${data[cat.id].map((item,i)=>makePortfolioRow(i,item)).join("")}
+      </div>`;
+  } else {
+    rows = `
+      <div class="asset-list" id="list-${cat.id}">
+        ${data[cat.id].map((item,i)=>makeRow(cat.id,i,item)).join("")}
+      </div>`;
+  }
+
   return `
   <section class="panel category-panel" id="section-${cat.id}">
-    <button class="category-header"
-      onclick="toggleCategory('${cat.id}')">
+    <button class="category-header" onclick="toggleCategory('${cat.id}')">
       <span class="category-left">
         <span class="category-name">${cat.name}</span>
       </span>
@@ -467,16 +479,11 @@ function makeSection(cat,type) {
         <span class="arrow">⌄</span>
       </span>
     </button>
-
     <div class="category-content">
       <div class="category-description">${cat.description}</div>
-
-      <div class="asset-list" id="list-${cat.id}">
-        ${data[cat.id].map((item,i)=>makeRow(cat.id,i,item)).join("")}
-      </div>
-
+      ${rows}
       <button class="add" onclick="addItem('${type}','${cat.id}')">
-        + Lägg till rad
+        + Lägg till ${isStocks ? "portfölj" : "rad"}
       </button>
     </div>
   </section>`;
@@ -484,7 +491,6 @@ function makeSection(cat,type) {
 
 function toggleCategory(id) {
   const current = document.getElementById("section-"+id);
-
   if(openCategory === id) {
     current.classList.remove("open");
     openCategory = null;
@@ -492,7 +498,6 @@ function toggleCategory(id) {
     document.querySelectorAll(".category-panel").forEach(el=>{
       el.classList.remove("open");
     });
-
     current.classList.add("open");
     openCategory = id;
   }
@@ -503,16 +508,43 @@ function makeRow(catId,i,item) {
   <div class="asset-row">
     <input aria-label="Namn" value="${escapeHtml(item.name)}"
       onchange="changeName('${catId}',${i},this.value)">
-
     <input class="amount" aria-label="Belopp i kronor"
       type="text" inputmode="numeric"
       value="${groupedNumber(item.value)}"
       onfocus="focusAmount(this)"
       oninput="changeValue('${catId}',${i},this.value)"
       onblur="blurAmount(this,'${catId}',${i})">
-
     <button class="remove" aria-label="Ta bort rad"
       onclick="removeItem('${catId}',${i})">×</button>
+  </div>`;
+}
+
+function makePortfolioRow(i,item) {
+  return `
+  <div class="portfolio-row">
+    <input aria-label="Portföljnamn" placeholder="Portföljnamn"
+      value="${escapeHtml(item.name)}"
+      onchange="changePortfolioName(${i},this.value)">
+    <input class="amount current" aria-label="Aktuellt värde"
+      placeholder="Värde idag" type="text" inputmode="numeric"
+      value="${groupedNumber(item.value)}"
+      onfocus="focusAmount(this)"
+      oninput="changePortfolioValue(${i},this.value)"
+      onblur="blurPortfolioAmount(this,${i},'value')">
+    <input class="amount invested" aria-label="Totalt insatt kapital"
+      placeholder="Totalt insatt" type="text" inputmode="numeric"
+      value="${groupedNumber(item.invested)}"
+      onfocus="focusAmount(this)"
+      oninput="changePortfolioValueField(${i},'invested',this.value)"
+      onblur="blurPortfolioAmount(this,${i},'invested')">
+    <input class="amount monthly" aria-label="Månadssparande"
+      placeholder="Månadssparande" type="text" inputmode="numeric"
+      value="${groupedNumber(item.monthly)}"
+      onfocus="focusAmount(this)"
+      oninput="changePortfolioValueField(${i},'monthly',this.value)"
+      onblur="blurPortfolioAmount(this,${i},'monthly')">
+    <button class="remove" aria-label="Ta bort portfölj"
+      onclick="removeItem('stocks',${i})">×</button>
   </div>`;
 }
 
@@ -522,32 +554,24 @@ function escapeHtml(value) {
   })[c]);
 }
 
-// Töm nollan när man börjar redigera
 function focusAmount(input) {
   const val = input.value.replace(/\s/g,"");
   if(val === "0") input.value = "";
   else input.value = val;
 }
 
-// Tillåt endast siffror och uppdatera värdet
 function changeValue(cat,i,value) {
   const clean = value.replace(/[^\d]/g,"");
-  const parsed = Number(clean) || 0;
-
   const data = assets[cat] || debts[cat];
-  data[i].value = parsed;
-
+  data[i].value = Number(clean) || 0;
   update();
 }
 
-// Formatera beloppet när man lämnar rutan
 function blurAmount(input,cat,i) {
   const data = assets[cat] || debts[cat];
   const val = number(input.value.replace(/[^\d]/g,""));
-
   data[i].value = val;
   input.value = groupedNumber(val);
-
   save();
   update();
 }
@@ -559,9 +583,37 @@ function changeName(cat,i,value) {
   update();
 }
 
+function changePortfolioName(i,value) {
+  assets.stocks[i].name = value;
+  save();
+  update();
+}
+
+function changePortfolioValue(i,value) {
+  assets.stocks[i].value = Number(value.replace(/[^\d]/g,"")) || 0;
+  update();
+}
+
+function changePortfolioValueField(i,field,value) {
+  assets.stocks[i][field] = Number(value.replace(/[^\d]/g,"")) || 0;
+  update();
+}
+
+function blurPortfolioAmount(input,i,field) {
+  const val = number(input.value.replace(/[^\d]/g,""));
+  assets.stocks[i][field] = val;
+  input.value = groupedNumber(val);
+  save();
+  update();
+}
+
 function addItem(type,cat) {
   const data = type === "assets" ? assets : debts;
-  data[cat].push({name:"Ny post",value:0});
+  if(cat === "stocks") {
+    data[cat].push({name:"Ny portfölj",value:0,invested:0,monthly:0});
+  } else {
+    data[cat].push({name:"Ny post",value:0});
+  }
   save();
   renderSections();
   update();
@@ -576,29 +628,30 @@ function removeItem(cat,i) {
 }
 
 function sumCategory(data) {
-  return Object.values(data).flat().reduce(
-    (s,x)=>s+number(x.value),0
-  );
+  return Object.values(data).flat().reduce((s,x)=>s+number(x.value),0);
 }
 
 function sumGroup(data,cat) {
-  return (data[cat] || []).reduce(
-    (s,x)=>s+number(x.value),0
-  );
+  return (data[cat] || []).reduce((s,x)=>s+number(x.value),0);
+}
+
+function portfolioTotals() {
+  const list = assets.stocks || [];
+  return {
+    value:list.reduce((s,x)=>s+number(x.value),0),
+    invested:list.reduce((s,x)=>s+number(x.invested),0),
+    monthly:list.reduce((s,x)=>s+number(x.monthly),0)
+  };
 }
 
 function update() {
   const totalAssets = sumCategory(assets);
   const totalDebts = sumCategory(debts);
   const net = totalAssets-totalDebts;
-
   const housing = sumGroup(assets,"housing");
   const housingDebt = sumGroup(debts,"housingDebt");
   const pension = sumGroup(assets,"pension");
-
-  const financial =
-    sumGroup(assets,"stocks") +
-    sumGroup(assets,"cash");
+  const financial = sumGroup(assets,"stocks")+sumGroup(assets,"cash");
 
   document.getElementById("netWorth").textContent=money(net);
   document.getElementById("heroAssets").textContent=money(totalAssets);
@@ -608,10 +661,8 @@ function update() {
   document.getElementById("financial").textContent=money(financial);
   document.getElementById("pensionTotal").textContent=money(pension);
   document.getElementById("housingEquity").textContent=money(housing-housingDebt);
-
   document.getElementById("ltv").textContent =
     housing>0 ? (housingDebt/housing*100).toFixed(1)+"%" : "–";
-
   document.getElementById("lastUpdated").textContent =
     new Date().toLocaleDateString("sv-SE");
 
@@ -624,63 +675,53 @@ function update() {
 
   renderDistribution();
   renderHistory();
+  renderPortfolio();
   save();
 }
 
 function renderDistribution() {
   const labels = assetCategories.map(x=>x.name);
   const values = assetCategories.map(x=>sumGroup(assets,x.id));
-
   if(distributionChart) distributionChart.destroy();
 
-  distributionChart = new Chart(
-    document.getElementById("distributionChart"),{
-      type:"doughnut",
-      data:{
-        labels,
-        datasets:[{
-          data:values,
-          backgroundColor:chartColors,
-          borderWidth:3,
-          borderColor:"#19222e",
-          hoverOffset:8
-        }]
-      },
-      options:{
-        responsive:true,
-        maintainAspectRatio:false,
-        plugins:{
-          legend:{
-            position:"bottom",
-            labels:{
-              color:"#edf2f7",
-              padding:15,
-              usePointStyle:true,
-              pointStyle:"circle"
-            }
-          },
-          tooltip:{
-            callbacks:{
-              label:c=>c.label+": "+money(c.raw)
-            }
-          }
-        }
+  distributionChart = new Chart(document.getElementById("distributionChart"),{
+    type:"doughnut",
+    data:{labels,datasets:[{
+      data:values,backgroundColor:chartColors,
+      borderWidth:3,borderColor:"#19222e",hoverOffset:8
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{position:"bottom",labels:{
+          color:"#edf2f7",padding:15,usePointStyle:true,pointStyle:"circle"
+        }},
+        tooltip:{callbacks:{label:c=>c.label+": "+money(c.raw)}}
       }
     }
-  );
+  });
+}
+
+function getPortfolioSnapshot() {
+  return (assets.stocks || []).map(x=>({
+    name:x.name,
+    value:number(x.value),
+    invested:number(x.invested),
+    monthly:number(x.monthly)
+  }));
 }
 
 function saveSnapshot() {
   const net = sumCategory(assets)-sumCategory(debts);
-  const today = new Date().toISOString().slice(0,10);
-
+  const today = todayString();
   const existing = history.findIndex(x=>x.date===today);
 
   const snapshot = {
     date:today,
     net,
     assets:sumCategory(assets),
-    debts:sumCategory(debts)
+    debts:sumCategory(debts),
+    portfolios:getPortfolioSnapshot()
   };
 
   if(existing>=0) {
@@ -693,88 +734,192 @@ function saveSnapshot() {
   history.sort((a,b)=>a.date.localeCompare(b.date));
   save();
   renderHistory();
-  alert("Dagens förmögenhet har sparats!");
+  renderPortfolio();
+  alert("Dagens värden har sparats!");
 }
 
 function renderHistory() {
-  const sorted = [...history].sort(
-    (a,b)=>a.date.localeCompare(b.date)
-  );
-
+  const sorted = [...history].sort((a,b)=>a.date.localeCompare(b.date));
   if(historyChart) historyChart.destroy();
 
-  historyChart = new Chart(
-    document.getElementById("historyChart"),{
-      type:"line",
-      data:{
-        labels:sorted.map(x=>x.date),
-        datasets:[
-          {
-            label:"Nettoförmögenhet",
-            data:sorted.map(x=>x.net),
-            borderColor:"#35c98a",
-            backgroundColor:"rgba(53,201,138,0.12)",
-            fill:true,
-            tension:0.25
-          },
-          {
-            label:"Tillgångar",
-            data:sorted.map(x=>x.assets),
-            borderColor:"#69aaff",
-            tension:0.25
-          },
-          {
-            label:"Skulder",
-            data:sorted.map(x=>x.debts),
-            borderColor:"#f07878",
-            tension:0.25
-          }
-        ]
-      },
-      options:{
-        responsive:true,
-        maintainAspectRatio:false,
-        interaction:{intersect:false,mode:"index"},
-        plugins:{
-          legend:{labels:{color:"#edf2f7"}},
-          tooltip:{
-            callbacks:{
-              label:c=>c.dataset.label+": "+money(c.raw)
-            }
-          }
-        },
-        scales:{
-          x:{
-            ticks:{color:"#91a0b2"},
-            grid:{color:"#293849"}
-          },
-          y:{
-            ticks:{
-              color:"#91a0b2",
-              callback:v=>
-                new Intl.NumberFormat("sv-SE",{
-                  notation:"compact"
-                }).format(v)+" kr"
-            },
-            grid:{color:"#293849"}
-          }
-        }
-      }
-    }
-  );
+  historyChart = new Chart(document.getElementById("historyChart"),{
+    type:"line",
+    data:{
+      labels:sorted.map(x=>x.date),
+      datasets:[
+        {label:"Nettoförmögenhet",data:sorted.map(x=>x.net),
+          borderColor:"#35c98a",backgroundColor:"rgba(53,201,138,0.12)",
+          fill:true,tension:0.25},
+        {label:"Tillgångar",data:sorted.map(x=>x.assets),
+          borderColor:"#69aaff",tension:0.25},
+        {label:"Skulder",data:sorted.map(x=>x.debts),
+          borderColor:"#f07878",tension:0.25}
+      ]
+    },
+    options:chartOptions()
+  });
 
   const list = document.getElementById("historyList");
-
   list.innerHTML = sorted.length ?
     [...sorted].reverse().map(x=>`
       <div class="history-row">
         <div>${x.date}</div>
         <strong>${money(x.net)}</strong>
-        <button class="remove"
-          onclick="deleteSnapshot('${x.date}')">×</button>
-      </div>
-    `).join("") :
+        <button class="remove" onclick="deleteSnapshot('${x.date}')">×</button>
+      </div>`).join("") :
     '<div class="small">Inga historiska avstämningar ännu.</div>';
+}
+
+function chartOptions() {
+  return {
+    responsive:true,maintainAspectRatio:false,
+    interaction:{intersect:false,mode:"index"},
+    plugins:{
+      legend:{labels:{color:"#edf2f7"}},
+      tooltip:{callbacks:{label:c=>c.dataset.label+": "+money(c.raw)}}
+    },
+    scales:{
+      x:{ticks:{color:"#91a0b2"},grid:{color:"#293849"}},
+      y:{ticks:{
+        color:"#91a0b2",
+        callback:v=>new Intl.NumberFormat("sv-SE",{notation:"compact"}).format(v)+" kr"
+      },grid:{color:"#293849"}}
+    }
+  };
+}
+
+function setPortfolioPeriod(period,button) {
+  portfolioPeriod = period;
+  document.querySelectorAll(".period-buttons button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderPortfolio();
+}
+
+function renderPortfolio() {
+  const totals = portfolioTotals();
+  const gain = totals.value-totals.invested;
+
+  document.getElementById("portfolioTotal").textContent=money(totals.value);
+  document.getElementById("monthlyTotal").textContent=money(totals.monthly);
+  document.getElementById("investedTotal").textContent=money(totals.invested);
+
+  const returnEl = document.getElementById("returnTotal");
+  returnEl.textContent=money(gain);
+  returnEl.className = gain>=0 ? "green" : "red";
+
+  renderPortfolioPerformance();
+  renderPortfolioChart();
+}
+
+function renderPortfolioPerformance() {
+  const list = assets.stocks || [];
+  const container = document.getElementById("portfolioPerformance");
+
+  if(!list.length) {
+    container.innerHTML='<div class="small">Lägg till en portfölj under Aktier & fonder.</div>';
+    return;
+  }
+
+  container.innerHTML = list.map((p,i)=>{
+    const gain = number(p.value)-number(p.invested);
+    const pct = number(p.invested)>0 ? gain/number(p.invested)*100 : null;
+    const ytd = calculateYtd(p.name);
+    return `
+      <div class="performance-row">
+        <div>
+          <span class="small">${escapeHtml(p.name)}</span>
+          <strong>${money(p.value)}</strong>
+        </div>
+        <div>
+          <span class="small">Avkastning totalt</span>
+          <strong class="${gain>=0?'green':'red'}">
+            ${money(gain)} ${pct===null?'':'('+pct.toFixed(1)+'%)'}
+          </strong>
+        </div>
+        <div>
+          <span class="small">Månadssparande</span>
+          <strong>${money(p.monthly)}</strong>
+        </div>
+        <div>
+          <span class="small">Avkastning i år</span>
+          <strong class="${ytd===null?'':ytd>=0?'green':'red'}">
+            ${ytd===null?'Saknar historik':money(ytd)}
+          </strong>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function calculateYtd(name) {
+  const current = (assets.stocks || []).find(x=>x.name===name);
+  if(!current) return null;
+
+  const yearStart = new Date().getFullYear()+"-01-01";
+  const sorted = [...history]
+    .filter(x=>Array.isArray(x.portfolios))
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
+  const baseline = [...sorted].reverse().find(x=>x.date<yearStart);
+  const firstThisYear = sorted.find(x=>x.date>=yearStart);
+
+  const base = baseline || firstThisYear;
+  if(!base) return null;
+
+  const old = base.portfolios.find(x=>x.name===name);
+  if(!old) return null;
+
+  const valueChange = number(current.value)-number(old.value);
+  const investedChange = number(current.invested)-number(old.invested);
+  return valueChange-investedChange;
+}
+
+function renderPortfolioChart() {
+  const sorted = [...history]
+    .filter(x=>Array.isArray(x.portfolios))
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
+  const currentDate = todayString();
+  let filtered = sorted;
+
+  if(portfolioPeriod === "year") {
+    const start = new Date().getFullYear()+"-01-01";
+    filtered = sorted.filter(x=>x.date>=start);
+  } else if(portfolioPeriod === "12m" || portfolioPeriod === "3m") {
+    const d = new Date();
+    d.setMonth(d.getMonth()-(portfolioPeriod==="12m"?12:3));
+    const start = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    filtered = sorted.filter(x=>x.date>=start);
+  }
+
+  const labels = filtered.map(x=>x.date);
+  const names = [...new Set((assets.stocks || []).map(x=>x.name))];
+
+  const datasets = names.map((name,i)=>({
+    label:name,
+    data:filtered.map(s=>{
+      const p=s.portfolios.find(x=>x.name===name);
+      return p ? p.value : null;
+    }),
+    borderColor:chartColors[i%chartColors.length],
+    tension:0.25,
+    spanGaps:true
+  }));
+
+  datasets.push({
+    label:"Totalt insatt kapital",
+    data:filtered.map(s=>s.portfolios.reduce((sum,p)=>sum+number(p.invested),0)),
+    borderColor:"#e7bc68",
+    borderDash:[6,5],
+    tension:0.2
+  });
+
+  if(portfolioChart) portfolioChart.destroy();
+
+  portfolioChart = new Chart(document.getElementById("portfolioChart"),{
+    type:"line",
+    data:{labels,datasets},
+    options:chartOptions()
+  });
 }
 
 function deleteSnapshot(date) {
@@ -782,6 +927,7 @@ function deleteSnapshot(date) {
   history=history.filter(x=>x.date!==date);
   save();
   renderHistory();
+  renderPortfolio();
 }
 
 function exportData() {
@@ -798,13 +944,11 @@ function exportData() {
 function importData(event) {
   const file=event.target.files[0];
   if(!file) return;
-
   const reader=new FileReader();
 
   reader.onload=()=>{
     try {
       const data=JSON.parse(reader.result);
-
       if(!data.assets || !data.debts || !Array.isArray(data.history))
         throw new Error("Ogiltig fil");
 
@@ -813,14 +957,18 @@ function importData(event) {
       assets=data.assets;
       debts=data.debts;
       history=data.history;
+
+      (assets.stocks || []).forEach(x=>{
+        if(x.invested===undefined) x.invested=0;
+        if(x.monthly===undefined) x.monthly=0;
+      });
+
       save();
       location.reload();
-
     } catch(e) {
       alert("Kunde inte importera filen. Kontrollera att det är rätt backup.");
     }
   };
-
   reader.readAsText(file);
 }
 
